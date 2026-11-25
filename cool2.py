@@ -3,7 +3,7 @@ import webbrowser
 import requests
 
 url = "https://jtoh.fandom.com/api.php"
-headers = {"User-Agent": "MyJToHBot/1.0"}
+headers = {"User-Agent": "EtohUser/1.0"}
 
 john = input("search for what?")
 params = {
