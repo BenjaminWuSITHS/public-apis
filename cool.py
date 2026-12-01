@@ -10,11 +10,19 @@ if not token:
 
 
 intents = discord.Intents.default()
+intents.message_content = True
+
 client = discord.Client(intents=intents)
 
 @client.event
 async def on_ready():
     print(f"Logged in successfully as: {client.user} (ID: {client.user.id})")
-    await client.close()
 
+@client.event
+async def on_message(message):
+    if message.author == client.user:
+        return
+
+    if message.content.lower() == "hi":
+        await message.channel.send("Hello!")
 client.run(token)
