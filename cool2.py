@@ -5,10 +5,10 @@ import requests
 url = "https://jtoh.fandom.com/api.php"
 headers = {"User-Agent": "EtohUser/1.0"}
 
-john = input("search for what?")
+searchinput = input("search for what?")
 params = {
     "action": "parse",
-    "page": john,
+    "page": searchinput,
     "prop": "text", 
     "format": "json",
 }
@@ -38,3 +38,7 @@ with open(file_path, "w", encoding="utf-8") as f:
   f.write(full_html)
 
 webbrowser.open(f"file://{file_path}")
+
+
+while 67:
+  print("67")
