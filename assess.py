@@ -158,17 +158,18 @@ for item in data2:
             itemswithweight += 1
         except KeyError:
             continue
-print(round(weight/itemswithweight,2))
-
+print(f"average weight is:{round(weight/itemswithweight,2)}")
 # ------------------------------------------------------------
 # Q3. Finding the maximum
 # Print the sku of the most expensive item, its price, and the
 # name of the order it belongs to.
 # ------------------------------------------------------------
-
-
-
-
+listy=[]
+for item in data2:
+    listy.append(item['items'][0]['price'])
+for item in data2:
+    if item['items'][0]['price'] == max(listy):
+        print(f"${max(listy)} SKU: {item['items'][0]['sku']}, name: {item['name']}")
 # ------------------------------------------------------------
 # Q4. Counting with a dictionary
 # Each item has a "tags" list (for example, ["fragile", "gift"]).
@@ -176,3 +177,17 @@ print(round(weight/itemswithweight,2))
 # appears across ALL the items in ALL the orders.
 # Print the dictionary at the end.
 # ------------------------------------------------------------
+tags={}
+existingtags=[]
+for item in data2:
+    for tag in item['items'][0]['tags']:
+        if tag not in existingtags:
+            existingtags.append(tag)
+for taggs in existingtags:
+    tags[taggs] = 0
+for item in data2:
+    for tag in item['items'][0]['tags']:
+        for i in range(len(existingtags)):
+            if existingtags[i] == tag:
+                tags[existingtags[i]] += 1
+print(tags)
