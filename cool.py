@@ -22,7 +22,9 @@ async def on_ready():
 async def on_message(message):
     if message.author == client.user:
         return
+    if message.content.lower() == "hello":
+        await message.channel.send("hello")
 
-    if message.content.lower() == "hi":
-        await message.channel.send("Hello!")
-client.run(token)
+@client.command()
+async def ping(ctx):
+    await ctx.send("Pong!")
